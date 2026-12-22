@@ -75,3 +75,71 @@
   .continuous-brands{padding-bottom:44px}
   .contact-section{padding:46px 0}
 }
+
+
+/* Precision URL Targeting service page */
+.precision-page{overflow:hidden}
+.precision-hero{padding:91px 0 62px}
+.precision-hero h1{font-size:clamp(44px,5.7vw,73px);line-height:1.08;letter-spacing:-.052em;font-weight:650;margin:0 0 23px;color:#16283a}
+.precision-hero h1 span{color:var(--blue)}
+.precision-hero .hero-copy>p{max-width:760px}
+.precision-intro{padding:28px 0 104px}
+.precision-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:72px}
+.precision-copy h2,.precision-reveal h2{font-weight:650;font-size:clamp(32px,3.55vw,46px);line-height:1.17;letter-spacing:-.04em;margin:0 0 20px}
+.precision-copy p,.precision-reveal p{font-size:17px;line-height:1.76;color:var(--muted);margin:0 0 19px}
+.precision-copy .precision-lead{font-size:20px;line-height:1.55;color:var(--ink)}
+.precision-copy .primary-btn,.precision-copy .text-link{margin-top:8px}
+.precision-targets{padding:25px;background:linear-gradient(145deg,#f1f7fc,#fff);border:1px solid #dce7ef;border-radius:16px;box-shadow:0 12px 35px #183b5f0c}
+.target-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.target-heading{display:flex;align-items:center;gap:9px;color:var(--blue)}
+.target-heading strong{font-size:16px;color:var(--ink)}
+.target-count{font-size:12px;color:#26775a;background:#e7f4ee;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.target-list{display:grid;gap:10px}
+.target-row{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);padding:13px;border-radius:8px}
+.target-globe{color:var(--blue);display:grid;place-items:center;width:35px;height:35px;border-radius:7px;background:var(--pale);flex-shrink:0}
+.target-url{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.target-url b{font-size:13px;overflow-wrap:anywhere;font-weight:550}
+.target-url small{font-size:11px;color:var(--muted)}
+.target-check{color:#318465;flex-shrink:0}
+.target-summary{background:#1d4264;color:white;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:7px;padding:12px;margin-top:15px;font-size:13px}
+.target-example{display:block;text-align:center;color:var(--muted);font-size:11px;margin-top:12px}
+.precision-media{margin-top:106px}
+.precision-device-block img,.precision-destination img{width:100%;height:auto;border-radius:12px;display:block;object-fit:contain;background:#fff}
+.precision-device-labels{display:flex;justify-content:center;gap:40px;color:var(--muted);font-size:13px;margin-top:12px}
+.precision-device-labels span{display:flex;align-items:center;gap:7px}.precision-device-labels svg{color:var(--blue)}
+.precision-inline-benefits{display:flex;flex-direction:column;gap:10px;color:var(--ink);font-size:15px;margin-top:24px}
+.precision-inline-benefits span{display:flex;align-items:center;gap:10px}.precision-inline-benefits svg{color:var(--blue);flex-shrink:0}
+.precision-process,.precision-report-section{background:#f5f8fc}
+.precision-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:19px}
+.precision-step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:27px 23px}
+.precision-step-icon{color:var(--blue);background:var(--pale);width:51px;height:51px;border-radius:10px;display:grid;place-items:center;margin-bottom:19px}
+.precision-step h3{font-size:20px;line-height:1.3;letter-spacing:-.025em;font-weight:650;margin:0 0 10px}
+.precision-step p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+.precision-destination{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white;box-shadow:0 8px 25px #183b5f0b}
+.destination-panel{display:flex;gap:14px;align-items:center;padding:21px 24px;border-top:1px solid var(--line);background:#f6f9fc}.destination-panel svg{color:var(--blue);flex-shrink:0}
+.destination-panel b{font-size:16px}.destination-panel p{font-size:13px;color:var(--muted);margin:4px 0 0}
+.precision-report-features{display:grid;gap:15px;margin:24px 0 17px}
+.precision-report-features>div{display:flex;gap:12px;align-items:start}.precision-report-features svg{color:var(--blue);flex-shrink:0;margin-top:3px}
+.precision-report-features span{display:grid;gap:2px}.precision-report-features b{font-size:15px}.precision-report-features small{font-size:13px;color:var(--muted);line-height:1.55}
+.precision-report{padding:24px;background:white}
+.precision-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:17px 0}
+.precision-metrics>div{display:flex;flex-direction:column;gap:4px;padding:12px 10px;border:1px solid var(--line);border-radius:8px;background:#fafcfe}
+.precision-metrics small{color:var(--muted);font-size:11px}.precision-metrics b{font-size:clamp(17px,2vw,24px);letter-spacing:-.03em;white-space:nowrap}
+.precision-chart-legend{display:flex;gap:13px;margin-top:7px;color:var(--muted);font-size:11px}.precision-chart-legend span{display:flex;align-items:center;gap:6px}.precision-chart-legend i{width:8px;height:8px;background:#347db6;border-radius:50%}.precision-chart-legend span+span i{background:#8db5a5}
+.precision-second-line{stroke:#8db5a5;stroke-width:2.2;fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.precision-mini-table{margin-top:18px;border:1px solid var(--line);border-radius:8px;padding:0 12px}
+.precision-mini-table>div{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.precision-mini-table>div:last-child{border:0}.precision-mini-table strong,.precision-mini-table b{color:var(--ink)}
+.precision-reveal{display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center;background:linear-gradient(135deg,#eaf3fa,#f8fafc);border:1px solid #dce8f2;border-radius:16px;padding:45px}
+.precision-reveal .primary-btn{margin-top:6px}
+.precision-reveal-flow{display:grid;gap:11px;position:relative}
+.precision-reveal-flow>div{background:white;border:1px solid var(--line);border-radius:9px;padding:18px;display:flex;align-items:center;gap:14px;position:relative}
+.precision-reveal-flow>div:not(:last-child):after{content:"";position:absolute;bottom:-12px;left:30px;height:11px;border-left:2px solid #bad2e5}.precision-reveal-flow svg{color:var(--blue);flex-shrink:0}.precision-reveal-flow span{display:grid;gap:2px}.precision-reveal-flow b{font-weight:650}.precision-reveal-flow small{color:var(--muted);font-size:12px}
+.precision-faq{padding-top:0}
+.precision-faq-list{max-width:850px;margin:0 auto;border-top:1px solid var(--line)}
+.precision-faq-list details{border-bottom:1px solid var(--line)}
+.precision-faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;padding:19px 3px;list-style:none;font-size:17px;font-weight:600}.precision-faq-list summary::-webkit-details-marker{display:none}
+.faq-toggle{flex-shrink:0;width:16px;height:16px;position:relative;color:var(--blue)}.faq-toggle:before,.faq-toggle:after{content:"";position:absolute;width:14px;height:2px;top:7px;left:1px;background:currentColor;border-radius:1px}.faq-toggle:after{transform:rotate(90deg)}details[open] .faq-toggle:after{transform:rotate(0)}
+.precision-faq-list p{margin:0 30px 20px 3px;color:var(--muted);line-height:1.7;font-size:15px}
+@media(max-width:1050px){.precision-split{gap:38px}.precision-steps{grid-template-columns:repeat(2,1fr)}.precision-reveal{gap:30px;padding:32px}.precision-targets{padding:19px}}
+@media(max-width:760px){.precision-hero{padding:55px 0 31px}.precision-hero h1{font-size:clamp(37px,10vw,58px)}.precision-intro{padding:24px 0 62px}.precision-split,.precision-reveal{grid-template-columns:1fr;gap:29px}.precision-media{margin-top:63px}.precision-device-block{order:2}.precision-copy h2,.precision-reveal h2{font-size:32px}.precision-copy p,.precision-reveal p{font-size:16px}.precision-copy .precision-lead{font-size:18px}.precision-targets{padding:15px}.target-row{padding:10px;gap:9px}.target-url b{font-size:12px}.precision-steps{gap:12px}.precision-step{padding:20px 15px}.precision-step h3{font-size:17px}.precision-step p{font-size:13px}.precision-reveal{padding:24px}.precision-device-labels{gap:17px;font-size:12px}.precision-report{padding:16px}.precision-metrics>div{padding:10px 7px}.precision-faq-list summary{font-size:16px}}
+@media(max-width:380px){.precision-steps{grid-template-columns:1fr}.target-count{font-size:10px}.target-heading strong{font-size:14px}}
