@@ -34,3 +34,44 @@
 @keyframes brand-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:760px){.three-ways{gap:8px;margin:34px 0 30px}.three-ways>a{padding:5px 1px;gap:7px}.three-ways strong{font-size:clamp(20px,6.2vw,29px)}.three-ways small{font-size:11px;line-height:1.4}.journey-panel{padding-bottom:20px}.reveal-mark{font-size:27px}.channel-network{height:235px;margin-left:0;margin-right:0}.network-node{width:74px;height:46px;padding:6px}.network-node img{max-width:61px;max-height:31px}.channel-network .orb-center{width:64px;height:64px}.brand-group{gap:15px;padding-right:15px}.brand-group .brand-item{flex-basis:135px;height:82px}.continuous-brands{padding-bottom:34px}}
 @media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;translate:none}.brand-marquee{mask-image:none;overflow-x:auto}.brand-group[aria-hidden=true]{display:none}.brand-belt{animation:none}.three-ways>a:hover{scale:none}}
+
+
+/* Final homepage spacing and reporting refinements */
+@media(min-width:761px){
+  .hero{padding-top:86px}
+  .section{padding-top:102px;padding-bottom:102px}
+  .three-ways{margin-top:64px;margin-bottom:58px}
+  .section-intro{margin-bottom:44px}
+  .benefits{padding-bottom:55px}
+  .benefit-grid{gap:28px}
+  .benefit-grid article{padding:36px}
+  .journey-panel{padding:38px 38px 36px}
+  .journey-top{margin-bottom:30px}
+  .channel-section{margin-top:34px}
+  .channel-grid{gap:30px}
+  .channel-stack{gap:12px}
+  .channel-detail{padding:30px 32px}
+  .service-grid{gap:20px}
+  .package-grid{gap:22px}
+  .package-group{margin-top:46px}
+  .testimonial-section{padding-top:78px;padding-bottom:76px}
+  .continuous-brands{padding-bottom:62px}
+  .contact-section{padding:72px 0}
+}
+.three-ways strong{font-size:clamp(24px,2.8vw,35px)}
+.stack-source{text-align:center;line-height:1.45;padding:15px 16px}
+.report-line{height:144px;margin-top:18px}
+.report-line svg{display:block;width:100%;height:100%;overflow:visible}
+.report-gridline{stroke:#eaf0f5;stroke-width:1;vector-effect:non-scaling-stroke}
+.report-trend{stroke:#347db6;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@media(max-width:760px){
+  .hero{padding-top:54px}
+  .section{padding-top:62px;padding-bottom:62px}
+  .section-intro{margin-bottom:30px}
+  .three-ways{margin-top:40px;margin-bottom:36px}
+  .three-ways strong{font-size:clamp(19px,5.6vw,26px)}
+  .benefit-grid,.channel-grid,.reporting-grid,.testimonial-preview{gap:20px}
+  .report-line{height:125px}
+  .continuous-brands{padding-bottom:44px}
+  .contact-section{padding:46px 0}
+}
