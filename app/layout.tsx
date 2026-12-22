@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "../components/public-reveal-report.css";
 import { Geist } from "next/font/google";
 
 const geist = Geist({ subsets: ["latin"], display: "swap" });
