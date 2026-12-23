@@ -29,7 +29,7 @@ function ReengageFlow(){return <div className="reengage-flow" data-reveal>
  <div className="flow-stage flow-center"><img src="/reveal/reveal-logo.png" alt="REVEAL"/><h3>One connected audience</h3><p>Segment by interest, recency and available identity data. Refresh as shoppers return.</p></div>
  <div className="flow-stage flow-channels"><h3>Coordinated follow-up</h3>{channels.map(({icon:Icon,label,hint})=><div key={label}><Icon size={22}/><span><b>{label}</b><small>{hint}</small></span></div>)}</div>
  </div>}
-function ReportPreview(){
+export function ReportPreview(){
  const scroll=useRef<HTMLDivElement>(null);
  function navigate(id:string){const root=scroll.current;const target=root?.querySelector("#"+id);if(root&&target)root.scrollTo({top:root.scrollTop+target.getBoundingClientRect().top-root.getBoundingClientRect().top-12,behavior:"smooth"});}
  return <div className="public-reveal-preview" data-reveal>
@@ -39,7 +39,7 @@ function ReportPreview(){
  <div className="preview-foot">Explore a source card, change the traffic source, or click a shopper’s name to open their full sample profile. Scroll inside the report to see more.</div>
  </div>
 }
-const revealFAQ=[
+export const revealFAQ=[
  {q:"How much of my website traffic can REVEAL identify?",a:"Our typical estimate is about 40% of total website traffic. Match rates vary with the traffic mix, browser and device signals, available data and consent. No solution can reliably identify 100% of visitors. Even a partial audience gives you opportunities that anonymous traffic alone cannot."},
  {q:"What can REVEAL tell me about an identifiable shopper?",a:"Depending on available matches, you can see identity and contact information, the source associated with each visit, specific pages and vehicles viewed, and timestamped activity over time. Not every record has every field."},
  {q:"Do I have to use a separate vendor for every advertising channel?",a:"No. Our managed re-engagement programs coordinate eligible audiences and campaign delivery across selected channels. Media mix, audience availability and package scope determine what runs."},

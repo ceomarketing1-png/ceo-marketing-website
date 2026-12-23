@@ -23,7 +23,7 @@ const tracking = [
   {icon:Globe,title:"Competitor breakdown",text:"See which targeted competitor URLs are contributing traffic and where the campaign is gaining traction."},
   {icon:MonitorPlay,title:"Creative performance",text:"Compare ad creative and messaging to help refine future offers and campaigns."},
 ];
-const faqs = [
+export const faqs = [
   {q:"Can I target specific vehicles or inventory?",a:"Yes. We can build a target list around relevant competitor inventory URLs, such as new-car search results for a specific make or model, rather than targeting an entire dealership website."},
   {q:"Where do my ads appear?",a:"Your display and video ads can be delivered across eligible publisher websites and apps. We use approved inventory and campaign controls; placements depend on availability, format and campaign settings."},
   {q:"Where do shoppers go after clicking?",a:"We can send a shopper to a chosen destination on your dealership website, such as a model-specific inventory results page, a vehicle listing, a special offer or your homepage."},

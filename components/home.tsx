@@ -11,7 +11,7 @@ const services = [
   { name:"AutoNetwork", href:"/the-autonetwork/", icon:CarFront, desc:"Drive qualified shoppers directly to dealer inventory." },
   { name:"Co-Pilot Program", href:"/co-pilot/", icon:ChartNoAxesCombined, desc:"Get personalized strategy, reporting and ongoing support." },
 ];
-const pricing = [{name:"À la Carte",href:"/#services"},{name:"REVEAL Pixel Packages",href:"/#pixel-packages"},{name:"REVEAL Geo Packages",href:"/#geo-packages"}];
+const pricing = [{name:"À la Carte",href:"/pricing/"},{name:"REVEAL Pixel Packages",href:"/pricing/reveal-pixel/"},{name:"REVEAL Geo Packages",href:"/pricing/reveal-geo/"}];
 const about = [{name:"Our Approach",href:"/what-we-do/"},{name:"Reporting & Technology",href:"/technology/"},{name:"Case Studies",href:"/case-studies/"},{name:"About Us",href:"/about-us/"},{name:"FAQ",href:"/faq/"},{name:"Contact",href:"/#contact"}];
 const booking="https://calendly.com/ceomarketing/new-meeting-1";
 const channels = [
@@ -21,12 +21,12 @@ const channels = [
   {name:"OTT / CTV & video",icon:MonitorPlay,platforms:"Connected TV · Streaming · Online video",description:"Bring your dealership's message to the screens your shoppers watch, with targeted streaming and video campaigns."},
 ];
 const brands=[["NAPA","NAPA-logo.png"],["Nissan","Nissan-logo.png"],["Ford","Ford-logo.png"],["Volkswagen","volkswagen-vw-logo.png"],["Carpet One","Carpet-One-square.png"],["Florida Blue","florida-blue-horiz.png"],["Johnstone Supply","johnstone-supply-logo.png"],["Morton Buildings","morton-buildings-logo.png"],["Rottermond Jewelers","Rottermond-jewelers.jpg"],["Huntington Jewelers","huntington-jewelers.jpg"]];
-const pixel=[
+export const pixel=[
  {name:"Pixel",price:"$750",intro:"Know your website audience.",features:["Website visitor identification","Timestamped browsing activity","REVEAL reporting dashboard"]},
  {name:"Pixel+",price:"$1,499",intro:"Turn insight into engagement.",features:["Everything in Pixel","Build re-engagement audiences","Coordinated cross-channel retargeting"],featured:true},
  {name:"Pixel+ Cleansed",price:"$3,499",intro:"Make every audience work harder.",features:["Visitor intelligence and identification","Data hygiene and audience refinement","Coordinated cross-channel retargeting"]},
 ];
-const geo=[
+export const geo=[
  {name:"GEO",price:"$100",unit:"per location",intro:"Understand physical shopping activity.",features:["Your store and competitor locations","Foot traffic intelligence","Audience identification where available"]},
  {name:"GEO+",price:"$200",unit:"per location",intro:"Bring physical audiences into your strategy.",features:["GEO audience intelligence","Build location-based audiences","Coordinated cross-channel retargeting"]},
 ];
@@ -62,7 +62,7 @@ function ChannelSection(){
  const [active,setActive]=useState(0);const c=channels[active];
  return <section className="section channel-section"><div className="wrap"><div className="section-intro center"><h2>Stay in front of the right shoppers.<br/><span className="blue">Everywhere they go.</span></h2><p>One audience strategy. Multiple ways to reach it. We coordinate the channels, so your team doesn't have to manage disconnected campaigns.</p></div><div className="channel-grid"><div className="channel-stack" aria-label="Advertising channels"><div className="stack-source">Use the REVEAL audience to serve cross-channel</div>{channels.map((ch,i)=><button key={ch.name} className={active===i?"channel-choice selected":"channel-choice"} onClick={()=>setActive(i)} aria-pressed={active===i}><ch.icon size={23}/><span><b>{ch.name}</b><small>{ch.platforms}</small></span><SiteArrow size={18}/></button>)}</div><div className="channel-detail" aria-live="polite"><ChannelGraphic active={active} icon={c.icon}/><h3>{c.name}</h3><p>{c.description}</p><a className="text-link" href="#packages">Explore REVEAL packages</a></div></div></div></section>
 }
-function PackageCard({p}:{p:{name:string;price:string;intro:string;features:string[];featured?:boolean;unit?:string}}){
+export function PackageCard({p}:{p:{name:string;price:string;intro:string;features:string[];featured?:boolean;unit?:string}}){
  return <article className={p.featured?"package featured":"package"}><div className="package-head"><h3>{p.name}</h3><p>{p.intro}</p></div><div className="package-price">{p.price}{p.unit&&<small className="price-unit">{p.unit}</small>}</div><ul>{p.features.map(f=><li key={f}><CheckCircle2 size={17}/><span>{f}</span></li>)}</ul><a className={p.featured?"primary-btn":"outline-btn"} href={booking}>Discuss {p.name}</a></article>
 }
 function BrandSlider(){
@@ -88,4 +88,5 @@ export default function Home(){
  <section className="contact-section" id="contact"><div className="wrap contact-content"><div><h2>Let's find your next opportunity.</h2><p>Tell us what you're working toward. We'll help you choose the right strategy.</p></div><div className="contact-actions"><a className="primary-btn" href={booking}><CalendarDays size={18}/> Schedule a conversation</a><a className="contact-email" href="mailto:info@captureeveryopportunity.com">Email our team</a></div></div></section>
  </main><Footer/></>
 }
+
 
