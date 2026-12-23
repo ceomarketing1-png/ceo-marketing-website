@@ -1,0 +1,29 @@
+.preview {
+  font-weight: 400;
+}
+.preview :global(.hero h1) {
+  font-weight: 700;
+}
+.preview :global(h2),
+.preview :global(h3),
+.preview :global(.three-ways strong) {
+  font-weight: 600;
+}
+.preview :global(p),
+.preview :global(.three-ways small),
+.preview :global(.service-card p),
+.preview :global(.package li),
+.preview :global(.event-content p) {
+  font-weight: 300;
+}
+.preview :global(.package-price) {
+  font-weight: 700;
+}
+.preview :global(.nav-btn),
+.preview :global(.portal),
+.preview :global(.primary-btn),
+.preview :global(.outline-btn),
+.preview :global(.text-link) {
+  font-weight: 500;
+}
+/* Keep the existing hierarchy and spacing, changing typography only. */
