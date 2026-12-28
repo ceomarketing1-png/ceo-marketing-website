@@ -36,7 +36,7 @@ function TargetVisual(){
    <div className="target-top"><div className="target-heading"><Target size={22}/><strong>Target URL list</strong></div><span className="target-count">4 selected</span></div>
    <div className="target-list">{targets.map(t=><div className="target-row" key={t.url}><span className="target-globe"><Globe size={18}/></span><span className="target-url"><b>{t.url}</b><small>{t.category}</small></span><CheckCircle2 className="target-check" size={19}/></div>)}</div>
    <div className="target-summary"><Users size={19}/><span>Build a focused in-market audience</span></div>
-   <small className="target-example">Illustrative URLs for a sample campaign</small>
+
  </div>
 }
 function ReportingVisual(){
@@ -67,7 +67,7 @@ export default function PrecisionPage(){
     <div data-reveal><TargetVisual/></div>
    </div>
    <div className="precision-split precision-media">
-    <div className="precision-device-block" data-reveal><img src="/precision/ad-devices.webp" alt="Example mobile display advertisement and in-stream automotive video advertisement on a laptop" width="1200" height="800" loading="lazy"/><div className="precision-device-labels"><span><Smartphone size={17}/> Mobile display ads</span><span><MonitorPlay size={17}/> In-stream video</span></div></div>
+    <div className="precision-device-block" data-reveal><img src="/precision/ad-devices.webp" alt="Example Ford Explorer mobile display and laptop video advertisements" width="1200" height="800" loading="lazy"/><div className="precision-device-labels"><span><Smartphone size={17}/> Mobile display ads</span><span><MonitorPlay size={17}/> In-stream video</span></div></div>
     <div className="precision-copy" data-reveal><h2>Get in front of your competitors’ audience quickly.</h2><p>Reach relevant shoppers with your own offers across eligible premium websites and apps, on smartphones, tablets and computers.</p><p>Our team helps coordinate creative, audience selection and delivery, keeping your message relevant to the vehicles people are already researching.</p><div className="precision-inline-benefits"><span><CheckCircle2 size={18}/> Model-specific creative</span><span><CheckCircle2 size={18}/> Display and video formats</span><span><CheckCircle2 size={18}/> Approved publisher inventory</span></div></div>
    </div>
   </section>
@@ -78,7 +78,7 @@ export default function PrecisionPage(){
   </section>
   <section className="section wrap precision-split precision-landing">
    <div className="precision-copy" data-reveal><h2>Make your offer the next thing they see.</h2><p>Turn competitive shopping intent into an opportunity for your dealership. A shopper looking at a new SUV on another dealer’s site could receive a relevant ad featuring your inventory, pricing or current offer.</p><p>When they click, send them directly to the most relevant page on your website — whether that’s a model-specific search results page (SRP), a vehicle detail page (VDP), a current special or your homepage.</p><a className="primary-btn" href={booking}>Plan your campaign</a></div>
-   <div className="precision-destination" data-reveal><img src="/precision/shopper-devices.webp" alt="Illustrative competitor automotive inventory browsing and a model-specific vehicle display advertisement" width="1200" height="800" loading="lazy"/><div className="destination-panel"><CarFront size={24}/><div><b>Relevant inventory. Relevant offers.</b><p>Send shoppers to the page that matches their interests.</p></div></div></div>
+   <div className="precision-device-block precision-unframed" data-reveal><img src="/precision/shopper-devices.webp" alt="Ford Explorer inventory browsing and a model-specific display advertisement" width="1200" height="800" loading="lazy"/></div>
   </section>
   <section className="section precision-report-section">
    <div className="wrap precision-split"><div className="precision-copy" data-reveal><h2>Know what’s driving your traffic.</h2><p>Monitor your Precision URL Targeting campaigns in the CEO client portal. View performance over time, understand which targeting sources and creatives are contributing to engagement, and use the findings to guide your strategy.</p><div className="precision-report-features">{tracking.map(t=><div key={t.title}><t.icon size={22}/><span><b>{t.title}</b><small>{t.text}</small></span></div>)}</div><a className="text-link" href="/technology/">Explore reporting and technology</a></div><div data-reveal><ReportingVisual/></div></div>
