@@ -51,7 +51,8 @@ function GeoJourneyGraphic(){
    "When a buyer visited a competitor before purchasing from you, what may have brought them to your dealership instead?"
  ];
  return <div className="geo-buyer-journey" data-reveal>
-   <h2>REVEAL the answer to important buyer journey questions</h2>
+   <h2 style={{marginBottom:16}}>Use GEO to reveal answers</h2>
+   <p style={{maxWidth:820,margin:"0 auto 36px",color:"var(--muted)",lineHeight:1.7}}>Answer valuable questions about the buyer journey using real life examples from what we know about the identified individuals. Get important insights into where your store excels or needs work based on where people are either converting or dropping off.</p>
    {journeys.map(({outcome,steps})=><ol className="geo-buyer-steps" key={outcome} aria-label={"Buyer journey ending in "+steps[3].label.toLowerCase()}>
      {steps.map(({date,label,icon:Icon},i)=><li key={date} className={"geo-buyer-step"+(i===3?" "+outcome:"")}>
        <div className="geo-buyer-icon" aria-hidden="true"><Icon size={26} strokeWidth={1.8}/>{Icon===Monitor&&<Mouse className="geo-journey-mouse" size={16}/>}</div>
