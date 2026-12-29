@@ -34,7 +34,25 @@ export function AudienceVisualizer(){
    const paths=root.querySelectorAll<SVGPathElement>(".audience-routes path, .device-lines path");
    const orbs=root.querySelectorAll<SVGCircleElement>(".signal-orb");
    const lengths=Array.from(paths,p=>p.getTotalLength());
-   const interval=()=>1400+Math.random()*600;
+   const interval=()=>2000+Math.random()*500;
+   const router=root.querySelector<HTMLElement>(".audience-router")!;
+   const descriptions=root.querySelectorAll<HTMLElement>(".acquire small");
+   const travel=Array.from(paths,()=>1150);
+   // Start just below each caption, keeping stacked layouts clear of intervening cards.
+   const resize=new ResizeObserver(()=>{
+     const box=router.getBoundingClientRect();
+     if(!box.height)return;
+     descriptions.forEach((caption,i)=>{
+       const gap=box.width>620?Math.max(0,box.top-caption.getBoundingClientRect().bottom-3):0;
+       const extension=gap*154/box.height;
+       const original=routes[i];
+       paths[i].setAttribute("d",extension?original.replace(" 0 ", " "+(-extension)+" V0 "):original);
+       lengths[i]=paths[i].getTotalLength();
+       travel[i]=1150+Math.min(450,extension*5);
+     });
+   });
+   resize.observe(router);
+   descriptions.forEach(el=>resize.observe(el));
    let frame=0,visible=false;
    const next:number[]=[];
    const start:number[]=[];
@@ -51,7 +69,7 @@ export function AudienceVisualizer(){
          ],{duration:580,easing:"ease-in-out"});
        }
        if(now<start[i])return;
-       const progress=(now-start[i])/950;
+       const progress=(now-start[i])/travel[i];
        if(progress>=1){
          start[i]=Infinity;
          orbs[i].setAttribute("opacity","0");
@@ -86,7 +104,7 @@ export function AudienceVisualizer(){
    });
    observer.observe(root);
    reduced.addEventListener("change",sync);
-   return ()=>{observer.disconnect();reduced.removeEventListener("change",sync);cancelAnimationFrame(frame)};
+   return ()=>{observer.disconnect();resize.disconnect();reduced.removeEventListener("change",sync);cancelAnimationFrame(frame)};
  },[]);
  return <div ref={panel} className="audience-visualizer" data-reveal role="group" aria-label="Example of acquisition and retention sources feeding a REVEAL audience">
    <div className="audience-source-grid">
