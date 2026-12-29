@@ -1,3 +1,4 @@
+import {origin} from "./seo";
 import type { Metadata } from "next";
 import "./globals.css";
 import "../components/public-reveal-report.css";
@@ -5,11 +6,11 @@ import { Poppins } from "next/font/google";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], display: "swap" });
 export const metadata: Metadata = {
-  title: "CEO Marketing | Connected Automotive Marketing & Customer Intelligence",
-  description: "Identify your dealership's highest-intent shoppers, engage them across connected advertising channels and understand their journey with REVEAL.",
-  robots: { index: false, follow: false },
+  metadataBase:new URL(origin),
+  icons:{icon:[{url:"/favicon.png",sizes:"512x512",type:"image/png"},{url:"/favicon.ico",sizes:"any"}],apple:"/favicon.png"}
 };
+const company={"@context":"https://schema.org","@type":"Organization","@id":origin+"/#organization",name:"CEO Marketing",url:origin+"/",logo:origin+"/ceo-logo.jpg",telephone:"+16056509920",email:"info@captureeveryopportunity.com",address:{"@type":"PostalAddress",streetAddress:"5031 E. Rosa Parks Place, Suite 101",addressLocality:"Sioux Falls",addressRegion:"SD",postalCode:"57110",addressCountry:"US"}};
 export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
-  return <html lang="en" className={poppins.className}><body style={{ fontFamily: poppins.style.fontFamily }}>{children}</body></html>;
+  return <html lang="en" className={poppins.className}><body style={{ fontFamily: poppins.style.fontFamily }}><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(company)}}/>{children}</body></html>;
 }
 
