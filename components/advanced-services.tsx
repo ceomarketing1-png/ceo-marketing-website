@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useRef} from "react";
-import {Activity, BarChart3, Building2, CarFront, ChartNoAxesCombined, Database, Globe, Mail, MapPin, MonitorPlay, MousePointer2, Radio, Search, Smartphone, Target, Users, CalendarDays, Handshake, Settings2, Tag, UserRound, ListChecks, Monitor, Mouse, FileText} from "lucide-react";
+import {Activity, BarChart3, Building2, CarFront, ChartNoAxesCombined, Database, Globe, Mail, MapPin, MonitorPlay, MousePointer2, Radio, Search, Smartphone, Target, Users, CalendarDays, Handshake, Settings2, Tag, UserRound, ListChecks, Monitor, Mouse, FileText, Phone, KeyRound, CircleHelp} from "lucide-react";
 import {AudienceVisualizer} from "./audience-visualizer";
 import {Header,Footer} from "./home";
 import {RevealReport} from "./public-reveal-report";
@@ -31,9 +31,35 @@ function ReengageFlow(){return <div className="reengage-flow" data-reveal>
  </div>}
 
 function GeoJourneyGraphic(){
- const steps=[{date:"Monday 11/23",label:"Dealer website research",icon:Monitor},{date:"Wednesday 11/25",label:"Form fill",icon:FileText},{date:"Thursday 11/26",label:"Visit to your showroom",icon:Building2},{date:"Saturday 11/28",label:"Competitor showroom visit",icon:Building2}];
- const questions=["If a shopper showed genuine interest in a vehicle on your website, what may have caused that interest to shift?","How many people visited your physical lot without converting?","When a buyer visited a competitor before purchasing from you, what may have brought them to your dealership instead?"];
- return <div className="geo-buyer-journey" data-reveal><h2>REVEAL the answer to important buyer journey questions</h2><div className="geo-buyer-steps">{steps.map(({date,label,icon:Icon},i)=><div key={date} className={i===3?"geo-buyer-step competitor":"geo-buyer-step"}><div className="geo-buyer-icon"><Icon size={32} strokeWidth={1.8}/>{i===0&&<Mouse className="geo-journey-mouse" size={19}/>}</div><small>{date}</small><strong>{label}</strong></div>)}</div><div className="geo-buyer-questions">{questions.map(q=><p key={q}>{q}</p>)}</div></div>
+ const journeys=[
+   {outcome:"competitor",steps:[
+     {date:"Monday 11/23",label:"Dealer website research",icon:Monitor},
+     {date:"Wednesday 11/25",label:"Form fill",icon:FileText},
+     {date:"Thursday 11/26",label:"Visit to your showroom",icon:Building2},
+     {date:"Saturday 11/28",label:"Competitor showroom visit",icon:Building2}
+   ]},
+   {outcome:"purchase",steps:[
+     {date:"Tuesday 11/24",label:"Competitor showroom visit",icon:Building2},
+     {date:"Thursday 11/26",label:"Dealer website research",icon:Monitor},
+     {date:"Friday 11/27",label:"Call logged",icon:Phone},
+     {date:"Monday 11/30",label:"Purchase",icon:KeyRound}
+   ]}
+ ];
+ const questions=[
+   "If a shopper showed genuine interest in a vehicle on your website, what may have caused that interest to shift?",
+   "Who visited your physical lot without converting? What do we know about their buyer journey so far? How can they be converted?",
+   "When a buyer visited a competitor before purchasing from you, what may have brought them to your dealership instead?"
+ ];
+ return <div className="geo-buyer-journey" data-reveal>
+   <h2>REVEAL the answer to important buyer journey questions</h2>
+   {journeys.map(({outcome,steps})=><ol className="geo-buyer-steps" key={outcome} aria-label={"Buyer journey ending in "+steps[3].label.toLowerCase()}>
+     {steps.map(({date,label,icon:Icon},i)=><li key={date} className={"geo-buyer-step"+(i===3?" "+outcome:"")}>
+       <div className="geo-buyer-icon" aria-hidden="true"><Icon size={26} strokeWidth={1.8}/>{Icon===Monitor&&<Mouse className="geo-journey-mouse" size={16}/>}</div>
+       <small>{date}</small><strong>{label}</strong>
+     </li>)}
+   </ol>)}
+   <div className="geo-buyer-questions">{questions.map(q=><p key={q}><CircleHelp size={21} aria-hidden="true"/>{q}</p>)}</div>
+ </div>
 }
 function GeoSignals(){return <div className="geo-signals" data-reveal><h3>Add GEO Signals to your REVEAL stack</h3><div className="geo-sonars">{[{title:"Your dealership",text:"Traffic identification of people driving through your lot or on your showroom floor"},{title:"Your Competitors",text:"Traffic identification of people actively visiting the competition"}].map(({title,text})=><div key={title}><div className="geo-sonar-disc" aria-hidden="true"><div className="sonar-sweep"/><i/><i/><i/><span className="sonar-dot dot-one"/><span className="sonar-dot dot-two"/><span className="sonar-dot dot-three"/></div><h4>{title}</h4><p>{text}</p></div>)}</div></div>}
 export function ReportPreview(){
