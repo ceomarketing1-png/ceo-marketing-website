@@ -21,7 +21,7 @@ const channels = [
   {name:"Social Media",icon:Smartphone, platforms:"Facebook · Instagram · LinkedIn · Reddit · TikTok",description:"Keep your dealership visible in the feeds where shoppers spend time, with messaging aligned to their interests."},
   {name:"Direct Mail & Email",icon:Mail,platforms:"Inbox · Mailbox",description:"Connect digital interest with relevant, personalized outreach through supported direct channels."},
 ];
-const brands=[["NAPA","NAPA-logo.png"],["Nissan","Nissan-logo.png"],["Ford","Ford-logo.png"],["Volkswagen","volkswagen-vw-logo.png"],["Carpet One","Carpet-One-square.png"],["Florida Blue","florida-blue-horiz.png"],["Johnstone Supply","johnstone-supply-logo.png"],["Morton Buildings","morton-buildings-logo.png"],["Rottermond Jewelers","Rottermond-jewelers.jpg"],["Huntington Jewelers","huntington-jewelers.jpg"]];
+const brands=[["NAPA","NAPA-logo.png"],["Chevrolet","chevrolet.webp"],["Nissan","Nissan-logo.png"],["Ford","Ford-logo.png"],["RAM","ram.webp"],["Volkswagen","volkswagen-vw-logo.png"],["Jeep","jeep.webp"],["Carpet One","Carpet-One-square.png"],["Florida Blue","florida-blue-horiz.png"],["Toyota","toyota.webp"],["Johnstone Supply","johnstone-supply-logo.png"],["Morton Buildings","morton-buildings-logo.png"],["Subaru","subaru.webp"],["Rottermond Jewelers","Rottermond-jewelers.jpg"],["Huntington Jewelers","huntington-jewelers.jpg"]];
 export const pixel=[
  {name:"Pixel",price:"$750",intro:"Know your website audience.",features:["Website visitor identification","Timestamped browsing activity","REVEAL reporting dashboard"]},
  {name:"Pixel+",price:"$1,499",intro:"Turn insight into engagement.",features:["Everything in Pixel","Build re-engagement audiences","Coordinated cross-channel retargeting"],featured:true},

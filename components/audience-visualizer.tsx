@@ -146,10 +146,23 @@ function AudienceDevices(){
      {deviceRoutes.map(d=><path key={d} d={d} vectorEffect="non-scaling-stroke"/>)}
    </g>
    <g stroke="none"><Orbs outgoing/></g>
-   <g className="device-art"><image transform="translate(290 0) scale(-1 1)" href="/reveal/tv.webp" x="32" y="94" width="226" height="181"/></g>
+   <g className="device-art"><image transform="translate(290 0) scale(-1 1)" href="/reveal/tv.webp" x="32" y="94" width="226" height="181"/>
+     <g transform="translate(32 94) scale(.4566) translate(124 272) skewY(-10.4)" fill="white" stroke="none">
+       <rect x="-8" y="-18" width="357" height="38"/>
+       <path fill="#0878bf" d="M10 -11L28 0L10 11Z"/>
+       <path stroke="#0878bf" strokeWidth="5" d="M42 -7V7M52 -7V7"/>
+       <path stroke="#b7dffc" strokeWidth="8" d="M74 0H282"/>
+       <path stroke="#0878bf" strokeWidth="8" d="M74 0H188"/>
+       <circle cx="188" cy="0" r="8" fill="#0878bf"/>
+       <path fill="none" stroke="#0878bf" strokeWidth="3.5" d="M309 -4V-10H315M323 -10H329V-4M309 4V10H315M323 10H329V4"/>
+     </g></g>
    <g className="device-art"><image href="/reveal/phone.webp" x="294" y="212" width="74" height="144"/></g>
    <g className="device-art"><image href="/reveal/tablet.webp" x="409" y="112" width="182" height="143"/></g>
-   <g className="device-art"><image transform="translate(1336 0) scale(-1 1)" href="/reveal/mail.webp" x="594" y="237" width="148" height="128"/></g>
+   <g className="device-art"><image transform="translate(1336 0) scale(-1 1)" href="/reveal/mail.webp" x="594" y="237" width="148" height="128"/>
+     <g transform="translate(623.8 278) rotate(-8) scale(.352)" fill="white" stroke="none">
+       <rect x="-27" y="-28" width="54" height="56"/>
+       <g stroke="#0878bf" strokeWidth="5.5"><circle cx="-12" cy="-12" r="7"/><circle cx="12" cy="12" r="7"/><path d="M-14 18L14 -18"/></g>
+     </g></g>
    <g className="device-art"><image href="/reveal/pc.webp" x="729" y="77" width="196" height="197"/></g>
  </svg>
 }
