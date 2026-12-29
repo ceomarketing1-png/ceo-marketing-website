@@ -11,6 +11,8 @@ const sources=[
 ];
 const routes=["M50 0 C50 86 200 92 250 154","M150 0 C150 75 220 103 250 154","M250 0 L250 154","M350 0 C350 80 290 110 250 154","M450 0 C450 86 300 92 250 154"];
 
+const compactLabels=["Web","Lot","Lists","Sales","Service"];
+const compactDetails=["Pixel-identified website visitors","Verified visits to your showroom","Third-party lists filtered to your criteria"];
 const deviceRoutes=[
  "M500 0 C428 55 145 14 145 119",
  "M500 0 C430 57 331 77 331 220",
@@ -34,16 +36,16 @@ export function AudienceVisualizer(){
    const paths=root.querySelectorAll<SVGPathElement>(".audience-routes path, .device-lines path");
    const orbs=root.querySelectorAll<SVGCircleElement>(".signal-orb");
    const lengths=Array.from(paths,p=>p.getTotalLength());
-   const interval=()=>2000+Math.random()*500;
+   const interval=()=>2500+Math.random()*700;
    const router=root.querySelector<HTMLElement>(".audience-router")!;
    const descriptions=root.querySelectorAll<HTMLElement>(".acquire small");
    const travel=Array.from(paths,()=>1150);
-   // Start just below each caption, keeping stacked layouts clear of intervening cards.
+   // Start just below each caption, accounting for the shorter captions on narrow screens.
    const resize=new ResizeObserver(()=>{
      const box=router.getBoundingClientRect();
      if(!box.height)return;
      descriptions.forEach((caption,i)=>{
-       const gap=box.width>620?Math.max(0,box.top-caption.getBoundingClientRect().bottom-3):0;
+       const gap=caption.offsetHeight?Math.max(0,box.top-caption.getBoundingClientRect().bottom-3):0;
        const extension=gap*154/box.height;
        const original=routes[i];
        paths[i].setAttribute("d",extension?original.replace(" 0 ", " "+(-extension)+" V0 "):original);
@@ -113,14 +115,15 @@ export function AudienceVisualizer(){
      {sources.map(({label,icon:Icon,detail},i)=><div key={label} className={"source-column "+(i<3?"acquire":"retain")}>
        <div className="audience-source">
          <div className="audience-source-icon"><Icon size={23} strokeWidth={1.8}/></div>
-         <strong>{label}</strong>
+         <strong><span className="source-name">{label}</span><span className="source-short">{compactLabels[i]}</span></strong>
        </div>
-       {detail&&<small>{detail}</small>}
+       {detail&&<small><span className="source-detail">{detail}</span><span className="source-brief">{compactDetails[i]}</span></small>}
      </div>)}
      <div className="audience-predictor">
        <strong><BrainCircuit size={18}/>Purchase predictor</strong>
-       <small>Our algorithm identifies past sales and service customers most likely to convert.</small>
-       <small>Stay top-of-mind with past customers right when they need you, whether it’s for a new vehicle or an oil change.</small>
+       <small className="source-brief">Find past customers most likely to buy or return for service.</small>
+       <small className="source-detail">Our algorithm identifies past sales and service customers most likely to convert.</small>
+       <small className="source-detail">Stay top-of-mind with past customers right when they need you, whether it’s for a new vehicle or an oil change.</small>
      </div>
    </div>
    <div className="audience-router" aria-hidden="true">
@@ -143,10 +146,10 @@ function AudienceDevices(){
      {deviceRoutes.map(d=><path key={d} d={d} vectorEffect="non-scaling-stroke"/>)}
    </g>
    <g stroke="none"><Orbs outgoing/></g>
-   <g className="device-art"><image href="/reveal/tv.webp" x="32" y="94" width="226" height="181"/></g>
+   <g className="device-art"><image transform="translate(290 0) scale(-1 1)" href="/reveal/tv.webp" x="32" y="94" width="226" height="181"/></g>
    <g className="device-art"><image href="/reveal/phone.webp" x="294" y="212" width="74" height="144"/></g>
    <g className="device-art"><image href="/reveal/tablet.webp" x="409" y="112" width="182" height="143"/></g>
-   <g className="device-art"><image href="/reveal/mail.webp" x="594" y="237" width="148" height="128"/></g>
+   <g className="device-art"><image transform="translate(1336 0) scale(-1 1)" href="/reveal/mail.webp" x="594" y="237" width="148" height="128"/></g>
    <g className="device-art"><image href="/reveal/pc.webp" x="729" y="77" width="196" height="197"/></g>
  </svg>
 }
