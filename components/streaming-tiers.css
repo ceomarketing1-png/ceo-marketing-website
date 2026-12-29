@@ -1,4 +1,4 @@
-.service-option-grid .stream-card{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.service-option-grid .stream-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .stream-card button{margin-top:auto;padding:20px 0 0;color:#126ca4;font-weight:600;font-size:15px;cursor:pointer}
 .stream-card button:after{content:"";position:absolute;inset:0;border-radius:12px}
 .stream-card:is(:hover,:focus-within){border-color:#75b9e3;box-shadow:0 8px 25px #173a5812}

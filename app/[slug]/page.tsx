@@ -13,6 +13,7 @@ const legacy=new Set(["reveal","precision-url-targeting","ott-streaming","geofen
 export function generateStaticParams(){return Object.keys(pages).map(slug=>({slug}))}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
  const {slug}=await params;
+ if(slug==="case-studies")return {title:"Case Studies | CEO Marketing",robots:{index:false}};
  if(slug==="privacy-policy")return {title:"Privacy Policy | CEO Marketing",description:"How CEO Marketing handles website visits, inquiries, advertising and privacy requests."};
  const companyMeta:Record<string,[string,string]>={"pricing":["À la Carte Pricing","Compare individual CEO Marketing service rates and REVEAL packages."],"what-we-do":["Our Approach","Identify relevant audiences, engage across channels and reveal your marketing results with CEO Marketing."],"technology":["Reporting & Technology","Explore CEO Marketing's client reporting portal and interactive REVEAL shopper journey report."],"about-us":["About CEO Marketing","Meet founder Robert Westall and learn about CEO Marketing's history, technology and customer-focused mission."],"faq":["Frequently Asked Questions","Find answers to questions about CEO Marketing services, REVEAL, Precision URL Targeting, streaming, geofencing, geocoding and AutoNetwork."]};
  if(companyMeta[slug])return {title:companyMeta[slug][0]+" | CEO Marketing",description:companyMeta[slug][1]};
@@ -24,6 +25,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 }
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;if(!pages[slug])notFound();
+ if(slug==="case-studies")return <><Header/><main id="main-content" className="wrap section placeholder"><h1>Case Studies</h1><p>This page is under construction</p></main><Footer/></>;
  if(slug==="privacy-policy")return <Privacy/>;
  if(slug==="pricing")return <PricingPage/>;
  if(slug==="what-we-do")return <ApproachPage/>;
